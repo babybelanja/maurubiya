@@ -117,3 +117,16 @@ commit message. Do not silently lower the target.
 - `opencode.json` stays local and untracked.
 - Generated images live under `assets/img/`; keep the directory under 10 MB.
 - Do not add a dependency without a clear need and a Lighthouse check.
+
+## 5. Git & release workflow — never push automatically
+
+- Build and review locally first: `bundle exec jekyll build` and
+  `bundle exec jekyll serve --livereload`.
+- Commit locally when a change is ready.
+- **Never run `git push` on your own.** Pushing to `main` triggers the GitHub
+  Pages deploy and is a release action, not part of normal editing.
+- Stop after the local commit and report: commit hash, files changed, what to
+  check on the local site, and the local URL.
+- Push only when the user explicitly says "push", "deploy", or "ship".
+- If approval has not been given, leave the commit local. Do not force-push,
+  rebase, or rewrite published history.
