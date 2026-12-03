@@ -266,8 +266,16 @@
 
 .hero__dots {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.25rem;
+  // Ten dots do not fit a phone row at the 44px tap-target size; wrap them
+  // into two even rows of five instead of shrinking the targets.
+  max-width: min(100%, 15rem);
+
+  @media (min-width: 40rem) {
+    max-width: none;
+  }
 }
 
 .hero__dot {

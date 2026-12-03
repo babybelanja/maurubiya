@@ -40,10 +40,13 @@ AGENTS.md                 # aturan SEO + Lighthouse
 
 ## Komponen beranda
 
-Hero adalah crossfade carousel berisi enam warna mukena, ditampilkan **utuh**
-(`object-fit: contain`) di kolom kanan selebar 48% dengan tinggi band
-`clamp(28rem, 85svh, 54rem)`. Teks duduk di kolom kiri pada latar krem, jadi
-tidak perlu scrim dan tidak ada teks di atas foto.
+Hero adalah crossfade carousel berisi **sepuluh foto**: enam pose warna mukena
+dan empat foto model memegang tas serut kain (teracota, marun, hitam, coklat
+tua). Urutannya diselang-seling supaya dua foto berwarna sama tidak tampil
+berurutan. Foto ditampilkan **utuh** (`object-fit: contain`) di kolom kanan
+selebar 48% dengan tinggi band `clamp(28rem, 85svh, 54rem)`. Teks duduk di
+kolom kiri pada latar krem, jadi tidak perlu scrim dan tidak ada teks di atas
+foto.
 
 Latar band mengikuti foto yang sedang tampil: elemen `[data-hero-backdrop]`
 memakai gambar aktif sebagai backdrop blur (`filter: blur(22px)`), lalu ditutup
@@ -53,11 +56,18 @@ sampai 14:1 untuk navy, teracota, dan hitam. Tepi kiri kolom foto di-feather
 dengan `mask-image` supaya tidak ada garis vertikal keras.
 
 Di bawah 56rem kolom menumpuk: foto 4:5 selebar layar (tanpa crop) lalu teks di
-bawahnya; backdrop dan veil disembunyikan. Hanya slide pertama yang dimuat saat halaman dibuka; slide lain
-disimpan di `<template>` dan baru dipasang saat dibutuhkan. Tanpa JavaScript
-hanya slide pertama yang tampil dan tombol titik disembunyikan. Perpindahan
-slide menunggu gambarnya selesai di-decode, jadi band tidak pernah berkedip
-kosong. Auto-advance dimatikan saat `prefers-reduced-motion: reduce`.
+bawahnya; backdrop dan veil disembunyikan. Hanya slide pertama yang dimuat saat
+halaman dibuka; slide lain disimpan di `<template>` dan baru dipasang saat
+dibutuhkan — satu slide ke depan setelah halaman idle, lalu satu lagi setiap
+kali slide berganti, jadi paling banyak satu foto tambahan yang diunduh pada
+satu waktu. Tanpa JavaScript hanya slide pertama yang tampil dan tombol titik
+disembunyikan. Perpindahan slide menunggu gambarnya selesai di-decode, jadi
+band tidak pernah berkedip kosong. Auto-advance dimatikan saat
+`prefers-reduced-motion: reduce`.
+
+Sepuluh titik tidak muat sebaris di ponsel pada ukuran tap target 44 px, jadi
+`.hero__dots` membungkus menjadi dua baris berisi lima titik (lebar maksimum
+15rem) dan kembali sebaris mulai 40rem.
 
 ## Menjalankan lokal
 
@@ -103,6 +113,9 @@ Google Drive hanya menjadi **sumber/referensi**, bukan host gambar. Alurnya:
      - photo: /assets/img/produk/nama-2-1280.webp
        alt: "Deskripsi foto kedua"
    ```
+
+   Foto gaya *memegang tas* memakai akhiran `-3`; saat ini hanya empat warna
+   yang punya (teracota, marun, hitam, coklat tua) dan dipakai di hero.
 
 Katalog saat ini hanya berisi seri mukena Zeya; seluruh foto berasal dari folder
 Drive yang sama. Tidak ada produk contoh atau gambar placeholder.

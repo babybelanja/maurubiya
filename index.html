@@ -5,16 +5,24 @@ hero_image: /assets/img/produk/mukena-navy-1-1280.webp
 hero_slides:
   - src: /assets/img/produk/mukena-navy-1-1280.webp
     alt: "Mukena Zeya warna navy"
+  - src: /assets/img/produk/mukena-teracota-3-1280.webp
+    alt: "Mukena Zeya warna teracota dikenakan model sambil memegang tas serut kainnya"
   - src: /assets/img/produk/mukena-biru-1-1280.webp
     alt: "Mukena Zeya warna biru"
+  - src: /assets/img/produk/mukena-marun-3-1280.webp
+    alt: "Mukena Zeya warna marun dikenakan model sambil memegang tas serut kainnya"
   - src: /assets/img/produk/mukena-coklat-tua-1-1280.webp
     alt: "Mukena Zeya warna coklat tua"
+  - src: /assets/img/produk/mukena-hitam-3-1280.webp
+    alt: "Mukena Zeya warna hitam dikenakan model sambil memegang tas serut kainnya"
   - src: /assets/img/produk/mukena-teracota-1-1280.webp
     alt: "Mukena Zeya warna teracota"
   - src: /assets/img/produk/mukena-marun-1-1280.webp
     alt: "Mukena Zeya warna marun"
   - src: /assets/img/produk/mukena-hitam-1-1280.webp
     alt: "Mukena Zeya warna hitam"
+  - src: /assets/img/produk/mukena-coklat-tua-3-1280.webp
+    alt: "Mukena Zeya warna coklat tua dikenakan model sambil memegang tas serut kainnya"
 ---
 
 <section class="hero">
@@ -28,7 +36,7 @@ hero_slides:
         {% include image.html src=slide.src alt=slide.alt width=1000 height=1250 sizes="(min-width: 56rem) 48vw, 100vw" eager=true %}
         {%- else %}
         {%- comment %} Slides after the first load only when the carousel needs
-           them; keeping them in a template stops five images racing the LCP. {% endcomment %}
+           them; keeping them in a template stops nine images racing the LCP. {% endcomment %}
         <template>{% include image.html src=slide.src alt=slide.alt width=1000 height=1250 sizes="(min-width: 56rem) 48vw, 100vw" %}</template>
         {%- endif %}
       </div>

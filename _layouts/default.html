@@ -77,6 +77,7 @@
             slides[current].removeAttribute('aria-hidden');
             paintDots();
             paintBackdrop();
+            warmNext();
           };
 
           // Never crossfade to an image that has not decoded yet: the band would
@@ -126,13 +127,15 @@
         paintBackdrop();
         start();
 
-        // Warm the next slide after the page is idle, so the first crossfade
-        // has its image ready without competing with the LCP image.
-        var warm = function () { materialize((current + 1) % slides.length); };
+        // Materialise one slide ahead so each crossfade has its image ready.
+        // The first call waits for idle, keeping the LCP image first in line;
+        // later calls run right after a swap, so at most one extra photo is
+        // fetching at any time.
+        function warmNext() { materialize((current + 1) % slides.length); }
         if (window.requestIdleCallback) {
-          window.requestIdleCallback(warm, { timeout: 3000 });
+          window.requestIdleCallback(warmNext, { timeout: 3000 });
         } else {
-          setTimeout(warm, 1500);
+          setTimeout(warmNext, 1500);
         }
       }
 
