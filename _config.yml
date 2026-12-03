@@ -60,7 +60,10 @@ plugins:
 
 jekyll-minifier:
   remove_comments: true
-  compress_css: true
+  # Keep false: this pass strips the spaces around "+" inside clamp(), which
+  # invalidates every fluid font-size. Sass's compressed output is already
+  # minified and keeps those spaces.
+  compress_css: false
   compress_javascript: true
 
 exclude:
