@@ -69,6 +69,28 @@ Sepuluh titik tidak muat sebaris di ponsel pada ukuran tap target 44 px, jadi
 `.hero__dots` membungkus menjadi dua baris berisi lima titik (lebar maksimum
 15rem) dan kembali sebaris mulai 40rem.
 
+## Halaman produk
+
+Tata letaknya mengikuti halaman produk adidas: galeri di kolom kiri, panel beli
+di kolom kanan yang **sticky** (`top: 1.5rem`) selama galeri dan akordeon
+di-scroll. Panel hanya memuat keputusan beli — label kategori, judul, ringkasan,
+catatan "harga dikonfirmasi via WhatsApp" di posisi harga, pemilih warna, dan
+dua tombol lebar penuh (WhatsApp + Semua produk). Spesifikasi dan cerita produk
+dilipat ke `<details>` di bawah galeri (`Tentang mukena ini`, `Detail`), jadi
+halaman tetap ringkas dan tanpa JavaScript.
+
+Pemilih warna adalah **tautan antarhalaman warna**, bukan tombol yang mengubah
+halaman: setiap produk satu warna, jadi keenam swatch mengarah ke halaman
+produknya masing-masing dan yang aktif memakai `aria-current="page"` plus nama
+warna di bawahnya.
+
+Di bawah 56rem urutannya berubah menjadi judul + ringkasan → galeri → panel
+beli → akordeon, sama seperti urutan ponsel adidas. Ini dilakukan dengan
+`display: contents` pada `.product__info` dan `order` pada anak-anaknya, jadi
+tidak ada markah yang diduplikasi. Efek sampingnya panel sticky hanya aktif di
+desktop. Gambar tetap ditumpuk, bukan carousel geser, supaya semua foto terlihat
+tanpa interaksi.
+
 ## Menjalankan lokal
 
 ```sh
