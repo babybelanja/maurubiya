@@ -199,8 +199,8 @@ di dalam container GTM — bukan di repo ini.
   `_includes/whatsapp-url.html`: setiap angka diubah menjadi entitas HTML, jadi
   pengikis yang membaca HTML mentah tidak menemukan nomor utuh, sementara
   peramban tetap membuka tautannya. Jangan menulis nomor langsung di template.
-  Pesan pembuka default ada di `contact.whatsapp_text`; halaman produk
-  mengirim pesan spesifik lewat parameter `text`.
+  Pesan pembuka default ada di `contact.whatsapp_text` dan dipakai di semua
+  tautan WhatsApp (kontak maupun halaman produk).
 - `umbrella` di `_data/site.yml` masih kosong — isi bila Rubiya berada di bawah
   badan usaha tersebut.
 - `Gemfile.lock` di-commit agar build Actions reprodusibel.
