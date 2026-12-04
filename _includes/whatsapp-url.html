@@ -1,0 +1,4 @@
+{%- assign _wa = site.data.site.contact.whatsapp | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' -%}
+{%- assign _wa_chars = _wa | split: '' -%}
+{%- assign _wa_entities = '&#48;,&#49;,&#50;,&#51;,&#52;,&#53;,&#54;,&#55;,&#56;,&#57;' | split: ',' -%}
+{%- for _ch in _wa_chars -%}{%- assign _i = _ch | plus: 0 -%}{{ _wa_entities[_i] }}{%- endfor -%}

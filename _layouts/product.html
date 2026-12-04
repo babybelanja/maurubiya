@@ -4,6 +4,7 @@ layout: default
 
 {%- assign cat = site.data.categories | where: "slug", page.category | first -%}
 {%- assign wa = site.data.site.contact.whatsapp -%}
+{%- capture wa_url -%}{% include whatsapp-url.html %}{%- endcapture -%}
 {%- assign current_color = page.colors | first -%}
 {%- assign variants = site.products | where: "category", page.category | sort: "order" -%}
 
@@ -65,7 +66,7 @@ layout: default
 
           <div class="product__cta">
             {%- if wa and wa != "" %}
-            <a class="btn btn--block" href="https://wa.me/{{ wa }}?text={{ 'Halo, saya ingin bertanya tentang ' | append: page.title | url_encode }}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+            <a class="btn btn--block" href="https://wa.me/{{ wa_url }}?text={{ 'Halo, saya ingin bertanya tentang ' | append: page.title | url_encode }}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
             {%- else %}
             <a class="btn btn--block" href="{{ '/kontak/' | relative_url }}">Hubungi kami</a>
             {%- endif %}

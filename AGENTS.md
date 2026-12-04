@@ -29,6 +29,8 @@ meet them, say so before making it.
 - **Social:** Open Graph + Twitter card on every page; `og:image` 1200×630.
 - **Email:** never write an address directly in HTML — use
   `{% include email.html %}` or `{% include email-text.html %}`.
+- **WhatsApp:** never write the number directly in HTML — use
+  `{% include whatsapp-url.html %}`, which renders it as HTML entities.
 
 ### New-page checklist
 

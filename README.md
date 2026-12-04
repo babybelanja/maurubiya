@@ -195,6 +195,10 @@ di dalam container GTM — bukan di repo ini.
 - `opencode.json` bersifat lokal dan tidak diikutkan (`.gitignore`).
 - **Email jangan ditulis langsung di HTML.** Pakai `{% include email.html %}`
   atau `{% include email-text.html %}`.
-- `whatsapp` dan `umbrella` di `_data/site.yml` masih placeholder/kosong —
-  isi sebelum publikasi.
+- Nomor WhatsApp ada di `_data/site.yml` dan dirender lewat
+  `_includes/whatsapp-url.html`: setiap angka diubah menjadi entitas HTML, jadi
+  pengikis yang membaca HTML mentah tidak menemukan nomor utuh, sementara
+  peramban tetap membuka tautannya. Jangan menulis nomor langsung di template.
+- `umbrella` di `_data/site.yml` masih kosong — isi bila Rubiya berada di bawah
+  badan usaha tersebut.
 - `Gemfile.lock` di-commit agar build Actions reprodusibel.
