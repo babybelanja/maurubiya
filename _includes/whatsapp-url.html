@@ -1,4 +1,6 @@
 {%- assign _wa = site.data.site.contact.whatsapp | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' -%}
 {%- assign _wa_chars = _wa | split: '' -%}
 {%- assign _wa_entities = '&#48;,&#49;,&#50;,&#51;,&#52;,&#53;,&#54;,&#55;,&#56;,&#57;' | split: ',' -%}
-{%- for _ch in _wa_chars -%}{%- assign _i = _ch | plus: 0 -%}{{ _wa_entities[_i] }}{%- endfor -%}
+{%- capture _wa_number -%}{%- for _ch in _wa_chars -%}{%- assign _i = _ch | plus: 0 -%}{{ _wa_entities[_i] }}{%- endfor -%}{%- endcapture -%}
+{%- assign _wa_text = include.text | default: site.data.site.contact.whatsapp_text -%}
+https://wa.me/{{ _wa_number }}{%- if _wa_text and _wa_text != "" -%}?text={{ _wa_text | url_encode }}{%- endif -%}

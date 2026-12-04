@@ -14,9 +14,8 @@ description: "Hubungi Rubiya melalui WhatsApp atau surel untuk pertanyaan tentan
 
     <div class="contact-cards">
       {%- assign wa = site.data.site.contact.whatsapp %}
-      {%- capture wa_url -%}{% include whatsapp-url.html %}{%- endcapture %}
       {%- if wa and wa != "" %}
-      <a class="contact-card" href="https://wa.me/{{ wa_url }}" target="_blank" rel="noopener">
+      <a class="contact-card" href="{% include whatsapp-url.html %}" target="_blank" rel="noopener">
         <span class="label">WhatsApp</span>
         <span class="contact-card__value">Chat dengan kami</span>
         <span class="contact-card__sub">Balasan pada jam kerja, 09.00–17.00 WIB.</span>

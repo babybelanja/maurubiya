@@ -18,6 +18,8 @@ contact:
   # Angka disamarkan sebagai entitas HTML saat dirender — lihat
   # _includes/whatsapp-url.html.
   whatsapp: "6285804624825"
+  # Pesan pembuka default untuk tautan WhatsApp tanpa konteks produk.
+  whatsapp_text: "Assalaamu'alaykum Kak, mau tanya kalau agen Rubiya daerah saya paling dekat di mana ya?"
   email: halo@maurubiya.id
   city: Bandung, Jawa Barat
 
