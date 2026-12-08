@@ -557,6 +557,12 @@
   border-radius: $radius;
 }
 
+// Two photos per row from the same breakpoint as the two-page columns, so the
+// left column reads as a mosaic instead of one tall strip. Phones keep one.
+@media (min-width: 56rem) {
+  .product__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .product__media {
   margin: 0;
   background: var(--bg-soft);
