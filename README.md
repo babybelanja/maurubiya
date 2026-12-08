@@ -33,7 +33,7 @@ reseller.html             # /reseller/ — direktori agen + filter kota/nama
 tentang.md                # /tentang/
 kontak.md                 # /kontak/
 404.html
-bin/images                # pipeline master → WebP/AVIF 640/1280/1600
+bin/images                # pipeline master → WebP/AVIF 640/1280
 bin/qr                    # generate ulang assets/qr/ dari _data/resellers.yml
 AGENTS.md                 # aturan SEO + Lighthouse
 ```
@@ -114,20 +114,22 @@ Google Drive hanya menjadi **sumber/referensi**, bukan host gambar. Alurnya:
    ```
 
    Foto sumber dari Drive umumnya sudah 1080×1350; tanpa langkah ini tidak ada
-   bahan nyata untuk lebar 1280/1600.
+   bahan nyata untuk lebar 1280. Untuk sumber yang sudah 1088 px, upscale dilewati dan turunan 1280 mengikuti lebar aslinya.
 3. Hasilkan turunan web dengan `bin/images`:
 
    ```sh
    bin/images ~/Downloads/maurubiya/upscaled/nama-2400w.webp nama
    ```
 
-   Menghasilkan `assets/img/produk/nama-{640,1280,1600}.{webp,avif}`. Lebar
-   1920 sengaja tidak dipakai: master hasil upscale tidak bisa mencapainya di
-   bawah batas ~200 KB per turunan (1920 q62 pun masih 203 KB).
+   Menghasilkan `assets/img/produk/nama-{640,1280}.{webp,avif}`. Tier 1600
+   dibuang: biayanya 4,1 MB aset hanya untuk lebar yang cuma diminta tata letak
+   dua kolom terlebar pada DPR 2x, dan itu membuat `assets/img` melewati batas
+   10 MB. Master yang lebih sempit dari 1280 (sumber Drive 1088 px) tidak
+   di-upscale; berkas 1280-nya tetap selebar aslinya.
 4. Commit hanya turunan web. Master tetap di Drive / `~/Downloads`.
 5. Setel `photo:` di front matter produk ke turunan 1280, mis.
    `/assets/img/produk/nama-1280.webp`; `_includes/image.html` menurunkan
-   `srcset` 640/1280/1600 dari nama itu. Foto kedua memakai `gallery:`:
+   `srcset` 640/1280 dari nama itu. Foto kedua memakai `gallery:`:
 
    ```yaml
    photo: /assets/img/produk/nama-1-1280.webp
@@ -139,8 +141,10 @@ Google Drive hanya menjadi **sumber/referensi**, bukan host gambar. Alurnya:
    Foto gaya *memegang tas* memakai akhiran `-3`; saat ini hanya empat warna
    yang punya (teracota, marun, hitam, coklat tua) dan dipakai di hero.
 
-Katalog saat ini hanya berisi seri mukena Zeya; seluruh foto berasal dari folder
-Drive yang sama. Tidak ada produk contoh atau gambar placeholder.
+Katalog berisi seri mukena Zeya dan dua setelan (Ameena, Azura). Seluruh foto
+berasal dari Drive; pemetaan berkas sumber ada di
+`docs/foto-sumber-ameena-azura.md`. Tidak ada produk contoh atau gambar
+placeholder.
 
 > Data yang belum dikonfirmasi untuk seri mukena: bahan, ukuran, dan berat.
 > Jangan diisi sebelum ada sumbernya — lihat `AGENTS.md` §3.

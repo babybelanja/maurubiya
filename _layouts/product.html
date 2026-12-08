@@ -76,7 +76,7 @@ layout: default
 
       <div class="product__accordions">
         <details class="accordion">
-          <summary>Tentang mukena ini</summary>
+          <summary>{{ page.about | default: "Tentang produk ini" }}</summary>
           <div class="accordion__body prose">
             {{ content }}
           </div>

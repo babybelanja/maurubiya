@@ -11,6 +11,7 @@ details:
     value: Khimar, rok, dan tas serut kain
   - label: Potongan
     value: Menutup sampai pergelangan tangan dan kaki
+about: "Tentang mukena ini"
 photo: /assets/img/produk/mukena-navy-1-1280.webp
 image_alt: "Mukena Zeya warna navy dikenakan model di ruangan bercahaya lembut"
 gallery:

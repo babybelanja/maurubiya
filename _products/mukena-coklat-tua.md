@@ -11,6 +11,7 @@ details:
     value: Khimar, rok, dan tas serut kain
   - label: Potongan
     value: Menutup sampai pergelangan tangan dan kaki
+about: "Tentang mukena ini"
 photo: /assets/img/produk/mukena-coklat-tua-1-1280.webp
 image_alt: "Mukena Zeya warna coklat tua dikenakan model sambil memegang tas serutnya"
 gallery:

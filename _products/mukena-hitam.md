@@ -11,6 +11,7 @@ details:
     value: Khimar, rok, dan tas serut kain
   - label: Potongan
     value: Menutup sampai pergelangan tangan dan kaki
+about: "Tentang mukena ini"
 photo: /assets/img/produk/mukena-hitam-1-1280.webp
 image_alt: "Mukena Zeya warna hitam dikenakan model di ruangan bercahaya terang"
 gallery:

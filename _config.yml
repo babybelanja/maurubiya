@@ -69,6 +69,7 @@ jekyll-minifier:
 exclude:
   - README.md
   - AGENTS.md
+  - docs
   - Gemfile
   - Gemfile.lock
   - bin

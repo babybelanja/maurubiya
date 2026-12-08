@@ -2,15 +2,16 @@
 # Build responsive WebP/AVIF derivatives from masters.
 #
 # Usage: bin/images <master> <base-name> [outdir]
-#   master     path to a 2400px-wide master, e.g. ~/Downloads/maurubiya/upscaled/foo-2400w.webp
+#   master     path to a master, e.g. ~/Downloads/rubiya/upscaled/foo-2400w.webp
 #   base-name  output base, e.g. mukena-navy-1 -> assets/img/produk/mukena-navy-1-640.webp
 #
-# Masters stay in Drive / ~/Downloads; only derivatives are committed.
+# Masters stay outside the repo; only derivatives are committed.
 #
-# Tiers are 640/1280/1600, not 640/1280/1920: the masters here (4x upscale of
-# 1080px sources) cannot reach 1920 at a usable quality inside the ~200 KB
-# derivative budget in AGENTS.md. 1600w@q74 peaks at 191 KB; 1920w@q62 still
-# lands at 203 KB. See the commit that introduced this ladder for measurements.
+# Two tiers, 640 and 1280. The 1600 tier was dropped: it cost 4.1 MB of
+# assets/img for a width only the widest two-column layout ever asks for at 2x
+# DPR, which pushed the directory past the 10 MB budget in AGENTS.md. Masters
+# narrower than 1280 (the 1088px Drive sources) are not upscaled, so their
+# 1280 file keeps native width.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -20,7 +21,7 @@ outdir="${3:-assets/img/produk}"
 mkdir -p "$outdir"
 
 # width:webp-quality:avif-quality
-for ladder in 640:82:58 1280:80:52 1600:74:48; do
+for ladder in 640:82:58 1280:80:52; do
   width="${ladder%%:*}"
   rest="${ladder#*:}"
   wq="${rest%%:*}"
@@ -31,4 +32,4 @@ for ladder in 640:82:58 1280:80:52 1600:74:48; do
     "$outdir/${base}-${width}.avif"
 done
 
-printf 'Wrote %s/%s-{640,1280,1600}.{webp,avif}\n' "$outdir" "$base"
+printf 'Wrote %s/%s-{640,1280}.{webp,avif}\n' "$outdir" "$base"
