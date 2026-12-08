@@ -51,6 +51,19 @@
   }
   </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": {{ site.url | append: '/#website' | jsonify }},
+    "url": {{ site.url | append: '/' | jsonify }},
+    "name": {{ site.title | jsonify }},
+    "inLanguage": {{ site.lang | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "publisher": { "@id": {{ site.url | append: '/#organization' | jsonify }} }
+  }
+  </script>
+
   {%- unless page.url == '/' %}
   <script type="application/ld+json">
   {

@@ -1,0 +1,152 @@
+#!/usr/bin/env ruby
+# Check the built site against the SEO rules in AGENTS.md §1.
+#
+# Usage: bin/seo-audit            # after `bundle exec jekyll build`
+#
+# Exits non-zero when a rule fails, so it can gate a release. Needs only the
+# stdlib plus `magick` for the og:image size check.
+
+require 'json'
+
+SITE = '_site'.freeze
+HOST = 'https://maurubiya.id'.freeze
+
+pages = Dir.glob(File.join(SITE, '**', '*.html'))
+problems = []
+add = ->(file, rule, msg) { problems << [file.sub(SITE, ''), rule, msg] }
+attr = ->(html, re) { (m = html.match(re)) ? m[1].to_s : '' }
+plain = lambda do |html|
+  html.gsub(%r{<script[\s\S]*?</script>}, ' ').gsub(/<[^>]+>/, ' ').squeeze(' ').strip
+end
+
+titles = Hash.new { |h, k| h[k] = [] }
+descs = Hash.new { |h, k| h[k] = [] }
+
+pages.each do |file|
+  html = File.read(file)
+  rel = file.sub(SITE, '')
+
+  lang = attr.call(html, /<html[^>]*lang="([^"]*)"/)
+  add.call(file, 'lang', %(<html lang="#{lang}">)) unless lang == 'id'
+
+  title = attr.call(html, %r{<title>([^<]*)</title>})
+  if title.empty?
+    add.call(file, 'title', 'missing')
+  else
+    add.call(file, 'title', "#{title.length} chars — #{title}") if title.length > 60
+    count = title.scan('Rubiya').size
+    add.call(file, 'title', "brand suffix #{count}x — #{title}") if count > 1
+    titles[title] << rel
+  end
+
+  desc = attr.call(html, /<meta name="description" content="([^"]*)"/)
+  if desc.empty?
+    add.call(file, 'description', 'missing')
+  else
+    add.call(file, 'description', "#{desc.length} chars — #{desc[0, 60]}…") unless (120..155).cover?(desc.length)
+    descs[desc] << rel
+  end
+
+  # Headings: exactly one h1, and no level skipped on the way down.
+  levels = html.scan(/<h([1-6])[\s>]/).flatten.map(&:to_i)
+  h1 = levels.count(1)
+  add.call(file, 'headings', "h1 count #{h1}") unless h1 == 1
+  prev = 0
+  levels.each do |l|
+    add.call(file, 'headings', "h#{prev} → h#{l}") if prev.positive? && l > prev + 1
+    prev = l
+  end
+
+  canonical = attr.call(html, /<link rel="canonical" href="([^"]*)"/)
+  if canonical.empty?
+    add.call(file, 'canonical', 'missing')
+  else
+    add.call(file, 'canonical', canonical) unless canonical.start_with?("#{HOST}/")
+    unless rel == '/404.html'
+      add.call(file, 'canonical', "no trailing slash: #{canonical}") unless canonical.end_with?('/') || canonical.end_with?('.html')
+      expected = HOST + rel.sub(%r{index\.html$}, '')
+      add.call(file, 'canonical', "mismatch #{canonical} vs #{rel}") unless canonical == expected
+    end
+  end
+
+  html.scan(/<img\b[^>]*>/).each do |tag|
+    alt = tag[/\balt="([^"]*)"/, 1]
+    if alt.nil?
+      add.call(file, 'img-alt', "no alt: #{tag[0, 70]}")
+    elsif alt.match?(/\A(gambar|foto)\b/i)
+      add.call(file, 'img-alt', "starts with gambar/foto: #{alt}")
+    end
+    add.call(file, 'img-size', "no width/height: #{tag[0, 60]}") unless tag.include?('width="') && tag.include?('height="')
+  end
+
+  html.scan(%r{<a\b([^>]*)>([\s\S]*?)</a>}).each do |attrs, body|
+    label = plain.call(body)
+    href = attrs[/href="([^"]*)"/, 1].to_s
+    add.call(file, 'link-text', label) if label.match?(/\A(klik di sini|di sini|klik)\z/i)
+    next unless href.match?(%r{\Ahttps?://}) && !href.include?('maurubiya.id')
+    add.call(file, 'link-rel', "#{label} → #{href[0, 60]}") unless attrs.include?('noopener')
+  end
+
+  missing_og = %w[og:title og:description og:image og:url og:type].reject { |p| html.include?(%(property="#{p}")) }
+  add.call(file, 'open-graph', "missing #{missing_og.join(', ')}") unless missing_og.empty?
+  add.call(file, 'twitter', 'missing twitter:card') unless html.include?('name="twitter:card"')
+
+  types = []
+  html.scan(%r{<script type="application/ld\+json">([\s\S]*?)</script>}).each do |(block)|
+    begin
+      types << JSON.parse(block)['@type']
+    rescue JSON::ParserError => e
+      add.call(file, 'jsonld', "parse error: #{e.message[0, 60]}")
+    end
+  end
+  add.call(file, 'jsonld', 'no Organization') unless types.include?('Organization')
+  add.call(file, 'jsonld', 'no WebSite') unless types.include?('WebSite')
+  unless ['/', '/index.html', '/404.html'].include?(rel)
+    add.call(file, 'jsonld', 'no BreadcrumbList') unless types.include?('BreadcrumbList')
+  end
+  add.call(file, 'jsonld', 'ratings, offers or price present (must be real data)') if html.match?(/"aggregateRating"|"reviewCount"|"offers"|"price"/)
+
+  add.call(file, 'whatsapp', 'raw number in HTML') if html.include?('6285804624825')
+  add.call(file, 'email', 'raw address in HTML') if html.match?(/[a-z0-9._%-]+@maurubiya\.id/i)
+  add.call(file, 'robots', '404 should be noindex') if rel == '/404.html' && !attr.call(html, /<meta name="robots" content="([^"]*)"/).include?('noindex')
+end
+
+titles.each { |t, files| problems << [files.join(', '), 'title', "duplicate — #{t}"] if files.size > 1 }
+descs.each { |d, files| problems << [files.join(', '), 'description', "duplicate — #{d[0, 50]}…"] if files.size > 1 }
+
+sitemap = File.read(File.join(SITE, 'sitemap.xml'))
+locs = sitemap.scan(%r{<loc>([^<]+)</loc>}).flatten
+locs.each do |u|
+  problems << ['sitemap.xml', 'sitemap', "off-host #{u}"] unless u.start_with?("#{HOST}/")
+  problems << ['sitemap.xml', 'sitemap', "no trailing slash #{u}"] unless u.end_with?('/')
+  problems << ['sitemap.xml', 'sitemap', "uppercase #{u}"] if u.match?(/[A-Z]/)
+end
+['/produk/ameena-set/', '/produk/azura-set/', '/produk/', '/'].each do |must|
+  problems << ['sitemap.xml', 'sitemap', "missing #{must}"] unless locs.include?(HOST + must)
+end
+problems << ['sitemap.xml', 'sitemap', '404 listed'] if locs.any? { |u| u.include?('404') }
+
+robots = File.read(File.join(SITE, 'robots.txt'))
+problems << ['robots.txt', 'robots', 'sitemap not referenced'] unless robots.include?("#{HOST}/sitemap.xml")
+
+begin
+  size = `magick identify -format '%wx%h' #{File.join(SITE, 'assets/img/og-image.jpg')}`.strip
+  problems << ['og-image.jpg', 'og-image', "is #{size}, wants 1200x630"] unless size == '1200x630'
+rescue StandardError
+  problems << ['og-image.jpg', 'og-image', 'missing']
+end
+
+puts "pages checked: #{pages.size}"
+puts "sitemap urls: #{locs.size}"
+
+if problems.empty?
+  puts 'no problems'
+  exit 0
+end
+
+problems.group_by { |(_, rule, _)| rule }.each do |rule, list|
+  puts "\n## #{rule} (#{list.size})"
+  list.first(12).each { |(file, _, msg)| puts "  #{file}: #{msg}" }
+  puts "  … #{list.size - 12} more" if list.size > 12
+end
+exit 1

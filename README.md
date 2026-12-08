@@ -35,6 +35,7 @@ kontak.md                 # /kontak/
 404.html
 bin/images                # pipeline master → WebP/AVIF 640/1280
 bin/qr                    # generate ulang assets/qr/ dari _data/resellers.yml
+bin/seo-audit             # cek _site terhadap aturan SEO AGENTS.md §1
 AGENTS.md                 # aturan SEO + Lighthouse
 ```
 
