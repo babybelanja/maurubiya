@@ -81,5 +81,13 @@ Tiga hal yang tidak dipakai di situs ini:
 
 `.page-product` di `_sass/_components.scss`: lebar `min(1920px, 100vw)`, tanpa
 gutter luar, kolom `1fr` + sidebar 370/434/480 px pada 60/80/90rem, panel
-`sticky` dengan padding 32 px, garis kiri 1 px, dan `min-height: 100vh`.
-Breakpoint 60rem dipakai, bukan 960 px, supaya sama dengan sisa situs.
+`sticky` dengan padding 32 px dan garis kiri 1 px. Breakpoint 60rem dipakai,
+bukan 960 px, supaya sama dengan sisa situs.
+
+Kepadatan panel juga disamakan: judul maksimum 2rem (adidas 32 px), lead 1rem
+(adidas 16 px), tombol 3,25rem/0,95rem (adidas 60 px/16 px). Panel diisi baris
+`facts` — warna, ukuran, isi paket — di posisi adidas menaruh pemilih ukuran.
+
+Satu yang sengaja menyimpang: `min-height: 100vh` pada sidebar dibuang. Tanpa
+isi sebanyak adidas, elemen setinggi viewport itu hanya menggambar kolom kosong
+bergaris; panel sekarang setinggi isinya.

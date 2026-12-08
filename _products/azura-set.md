@@ -2,6 +2,13 @@
 title: Azura Set Blouse dan Rok
 category: azura-set
 description: "Azura Set: blouse longgar dengan kancing penuh dan rok plaid panjang sampai mata kaki. Lima warna, ukuran S sampai 3XL, rok 90 sampai 100 cm."
+facts:
+  - label: Warna
+    value: Navy Blue, Brick, White Choco, Choco, Butteryellow Olive
+  - label: Ukuran
+    value: S sampai 3XL
+  - label: Isi paket
+    value: Blouse dan rok plaid
 summary: "Blouse longgar dan rok plaid panjang, satu set dalam lima warna."
 colors:
   - name: Navy Blue

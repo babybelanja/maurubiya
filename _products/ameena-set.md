@@ -2,6 +2,13 @@
 title: Ameena Set Midi Dress
 category: ameena-set
 description: "Ameena Set: midi dress berkerut dengan kancing penuh dan rok plaid panjang. Lima warna, ukuran S sampai 3XL, panjang rok 90 sampai 100 cm."
+facts:
+  - label: Warna
+    value: Navy Blue, Brick, White Choco, Choco, Butteryellow Olive
+  - label: Ukuran
+    value: S sampai 3XL
+  - label: Isi paket
+    value: Midi dress dan rok plaid
 summary: "Midi dress berkerut dan rok plaid panjang, satu set dalam lima warna."
 colors:
   - name: Navy Blue

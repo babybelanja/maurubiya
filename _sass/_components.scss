@@ -565,7 +565,6 @@
     top: 0;
     grid-column: 2;
     grid-row: 1 / span 2;
-    min-height: 100vh;
     padding: 32px;
     border-left: 1px solid var(--rule);
   }
@@ -600,21 +599,57 @@
   img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 }
 
+// adidas sets its item page at 32px title and 16px body; the panel reads as a
+// 415px column of dense text rather than a poster.
 .product__title {
   margin: 0.25rem 0 0;
   // calc() keeps the minifier from stripping the spaces around "+", which
   // would invalidate the clamp and drop the title to the browser default.
-  font-size: clamp(1.9rem, calc(1.6rem + 0.8vw), 2.2rem);
-  line-height: 1.08;
+  font-size: clamp(1.7rem, calc(1.5rem + 0.55vw), 2rem);
+  line-height: 1.1;
+}
+
+.product__head .lead {
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .product__price-note {
-  margin: 1rem 0 0;
-  font-size: 0.92rem;
+  margin: 0.8rem 0 0;
+  font-size: 0.86rem;
   color: var(--ink-soft);
 }
 
-.product__panel { margin-top: 1.75rem; }
+// Colour, size and pack contents sit in the buy column the way adidas lists
+// its size options, so the column carries information instead of whitespace.
+.product__facts {
+  margin: 0;
+
+  div {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  div:first-child { border-top: 0; }
+  div:last-child { border-bottom: 1px solid var(--rule); }
+  dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  dd {
+    margin: 0.3rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
+.product__panel {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.1rem;
+}
 
 .product__block {
   padding-top: 1.4rem;
@@ -682,7 +717,9 @@
 .product__cta {
   display: grid;
   gap: 0.6rem;
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
+
+  .btn { min-height: 3.25rem; font-size: 0.95rem; }
 }
 
 .product__accordions { margin-top: 0; padding-inline: 32px; }

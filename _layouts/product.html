@@ -38,6 +38,16 @@ layout: default
         </div>
 
         <div class="product__panel">
+          {%- if page.facts %}
+          <dl class="product__facts">
+            {%- for item in page.facts %}
+            <div>
+              <dt>{{ item.label }}</dt>
+              <dd>{{ item.value }}</dd>
+            </div>
+            {%- endfor %}
+          </dl>
+          {%- endif %}
           {%- if variants.size > 1 and current_color %}
           <div class="product__block">
             <p class="label">Warna</p>
