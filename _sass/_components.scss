@@ -529,6 +529,19 @@
 // while the photos scroll, and description/specs folded under the gallery.
 .product { padding-block: clamp(1rem, 3vw, 2rem) $section-y; }
 
+// The item page runs edge to edge like adidas.co.id: photos and panel keep only
+// a small side gutter instead of stopping at the 78rem column the rest of the
+// site uses. Header, footer and the related strip follow on this page alone so
+// the vertical edges keep lining up. 120rem caps it on very wide screens.
+.page-product {
+  .site-header__inner,
+  .site-footer .wrap,
+  .product .wrap {
+    max-width: 120rem;
+    padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+  }
+}
+
 .product__grid {
   display: grid;
   gap: clamp(2rem, 5vw, 4rem);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'id' }}">
 {% include head.html %}
-<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+<body class="{% if page.body_class %}{{ page.body_class }} {% endif %}{% if page.collection == 'products' %}page-product{% endif %}">
   {% include analytics-noscript.html %}
   <a class="skip" href="#konten">Lewati ke konten</a>
   {% include header.html %}

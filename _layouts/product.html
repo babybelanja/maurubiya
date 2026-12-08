@@ -20,11 +20,11 @@ layout: default
     <div class="product__grid">
       <div class="product__gallery">
         <figure class="product__media">
-          {% include image.html src=page.photo alt=page.image_alt width=1000 height=1250 sizes="(min-width: 56rem) 23vw, 100vw" eager=true %}
+          {% include image.html src=page.photo alt=page.image_alt width=1000 height=1250 sizes="(min-width: 56rem) 27vw, 100vw" eager=true %}
         </figure>
         {%- for shot in page.gallery %}
         <figure class="product__media">
-          {% include image.html src=shot.photo alt=shot.alt width=1000 height=1250 sizes="(min-width: 56rem) 23vw, 100vw" %}
+          {% include image.html src=shot.photo alt=shot.alt width=1000 height=1250 sizes="(min-width: 56rem) 27vw, 100vw" %}
         </figure>
         {%- endfor %}
       </div>
