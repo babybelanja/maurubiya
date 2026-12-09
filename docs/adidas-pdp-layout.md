@@ -91,3 +91,8 @@ Kepadatan panel juga disamakan: judul maksimum 2rem (adidas 32 px), lead 1rem
 Satu yang sengaja menyimpang: `min-height: 100vh` pada sidebar dibuang. Tanpa
 isi sebanyak adidas, elemen setinggi viewport itu hanya menggambar kolom kosong
 bergaris; panel sekarang setinggi isinya.
+
+Di bawah 60rem semua blok memakai satu ukuran kolom: judul, galeri, panel, dan
+akordeon berjarak 32 px dari tepi layar. Galeri dulu dibiarkan menyentuh tepi
+layar di ponsel, sehingga fotonya tidak sejajar dengan teks dan kartu "Lainnya";
+sekarang foto, teks, dan saran produk berbagi gutter yang sama.
