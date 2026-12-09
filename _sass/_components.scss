@@ -783,10 +783,10 @@
   // The item page has no outer gutter on the wrapper, so on phones each block
   // carries the 32px gutter itself and the whole column lines up on one measure.
   .product__head { order: 1; padding-inline: 32px; }
-  // Photos join the text measure on phones: the gallery used to bleed to the
-  // screen edge, which left the images out of line with the title, buy panel
-  // and accordion rules. Keep the same 32px gutter as the rest of the page.
-  .product__gallery { order: 2; margin-top: 1.75rem; margin-inline: 32px; }
+  // Photos stay full-bleed on phones: the gallery carries no side margin, so
+  // the images run edge to edge while the title, buy panel and accordion
+  // rules keep the 32px text measure.
+  .product__gallery { order: 2; margin-top: 1.75rem; }
   // Margin, not padding: the panel's top rule must stop at the text measure,
   // not bleed to the screen edge.
   .product__panel { order: 3; margin-top: 2rem; margin-inline: 32px; }
