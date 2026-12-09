@@ -132,3 +132,42 @@ commit message. Do not silently lower the target.
 - Push only when the user explicitly says "push", "deploy", or "ship".
 - If approval has not been given, leave the commit local. Do not force-push,
   rebase, or rewrite published history.
+
+---
+
+## 6. Browser automation — always give the machine back
+
+Any agent that opens a browser — headless Chrome, Playwright, Puppeteer, a
+DevTools-protocol connection, or a browser MCP tool — must close it and free
+everything it created before reporting done.
+
+- **Own profile only.** Launch with a throwaway `--user-data-dir` inside the
+  session temp dir. Never attach to, or reuse, the person's own profile.
+- **Never quit the app by name.** `osascript -e 'quit app "Google Chrome"'`,
+  `pkill -f "Google Chrome"`, and `taskkill /IM chrome.exe` close every window
+  the person has open. Kill only the PID you started, and only after checking it
+  is yours: `pgrep -fl "<your --user-data-dir marker>"`.
+- **Close even on failure.** Shell: `trap 'kill "$pid" 2>/dev/null' EXIT INT TERM`.
+  Node/Playwright: `await browser.close()` in a `finally` block; Python:
+  `try/finally` or `with`. A script that throws must still close the browser.
+- **Verify, don't assume.** After closing, the marker must return nothing
+  (`pgrep -f "<marker>"`), the debugging port must be free
+  (`lsof -nP -iTCP:<port> -sTCP:LISTEN`), and Playwright should report
+  `browser.isConnected() === false`.
+- **Delete what you downloaded.** Temp profiles, screenshots, traces, Lighthouse
+  JSON and downloaded models are removed when the run ends, unless the person
+  asked for them as a deliverable; then say where they are.
+- **Sweep before you report.** Leftovers from a crashed or interrupted run are
+  still yours: find them, kill them, delete them, then report.
+- **Say what you freed.** When a task used a browser, name the port or PID you
+  used and confirm it is closed — the same way a commit message names what
+  changed.
+
+```sh
+marker="$(mktemp -d)/chrome-profile"          # throwaway profile, never yours
+"$CHROME" --headless=new --user-data-dir="$marker" --remote-debugging-port=0 … &
+pid=$!
+trap 'kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null; rm -rf "$(dirname "$marker")"' EXIT INT TERM
+port=$(cat "$marker/DevToolsActivePort" | head -1)   # port 0 = let Chrome pick
+# … work against 127.0.0.1:$port …
+```
