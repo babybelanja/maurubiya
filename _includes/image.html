@@ -2,6 +2,7 @@
 {%- assign ext = include.src | split: '.' | last | downcase -%}
 {%- assign sizes = include.sizes | default: '100vw' -%}
 {%- assign cls = include.class | default: '' -%}
+{%- assign dense = include.dense | default: false -%}
 {%- if ext == 'svg' -%}
 <img src="{{ src }}" alt="{{ include.alt }}" width="{{ include.width }}" height="{{ include.height }}"{% if cls != '' %} class="{{ cls }}"{% endif %} {% if include.eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
 {%- else -%}
@@ -10,7 +11,7 @@
 {%- assign dir = include.src | remove: file -%}
 {%- assign stem = file | split: '.' | first | replace: '-640', '' | replace: '-1280', '' -%}
 <picture>
-  <source type="image/avif" srcset="{{ dir }}{{ stem }}-640.avif 640w, {{ dir }}{{ stem }}-1280.avif 1280w" sizes="{{ sizes }}" />
+  <source type="image/avif" srcset="{% if dense %}{{ dir }}{{ stem }}-400.avif 400w, {% endif %}{{ dir }}{{ stem }}-640.avif 640w{% if dense %}, {{ dir }}{{ stem }}-960.avif 960w{% endif %}, {{ dir }}{{ stem }}-1280.avif 1280w" sizes="{{ sizes }}" />
   <img src="{{ src }}" srcset="{{ dir }}{{ stem }}-640.webp 640w, {{ dir }}{{ stem }}-1280.webp 1280w" sizes="{{ sizes }}" alt="{{ include.alt }}" width="{{ include.width }}" height="{{ include.height }}"{% if cls != '' %} class="{{ cls }}"{% endif %} {% if include.eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" />
 </picture>
 {%- endif -%}

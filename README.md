@@ -33,7 +33,7 @@ reseller.html             # /reseller/ — direktori agen + filter kota/nama
 tentang.md                # /tentang/
 kontak.md                 # /kontak/
 404.html
-bin/images                # pipeline master → WebP/AVIF 640/1280
+bin/images                # pipeline master → WebP 640/1280, AVIF 400/640/960/1280 (dense)
 bin/qr                    # generate ulang assets/qr/ dari _data/resellers.yml
 bin/seo-audit             # cek _site terhadap aturan SEO AGENTS.md §1
 AGENTS.md                 # aturan SEO + Lighthouse
@@ -116,21 +116,25 @@ Google Drive hanya menjadi **sumber/referensi**, bukan host gambar. Alurnya:
 
    Foto sumber dari Drive umumnya sudah 1080×1350; tanpa langkah ini tidak ada
    bahan nyata untuk lebar 1280. Untuk sumber yang sudah 1088 px, upscale dilewati dan turunan 1280 mengikuti lebar aslinya.
-3. Hasilkan turunan web dengan `bin/images`:
+3. Hasilkan turunan web dengan `bin/images`. Untuk delapan foto utama (produk
+   `photo:` dan carousel beranda), pakai `DENSE=1`:
 
    ```sh
-   bin/images ~/Downloads/maurubiya/upscaled/nama-2400w.webp nama
+   DENSE=1 bin/images ~/Downloads/maurubiya/upscaled/nama-2400w.webp nama
    ```
 
-   Menghasilkan `assets/img/produk/nama-{640,1280}.{webp,avif}`. Tier 1600
-   dibuang: biayanya 4,1 MB aset hanya untuk lebar yang cuma diminta tata letak
-   dua kolom terlebar pada DPR 2x, dan itu membuat `assets/img` melewati batas
-   10 MB. Master yang lebih sempit dari 1280 (sumber Drive 1088 px) tidak
-   di-upscale; berkas 1280-nya tetap selebar aslinya.
+   WebP tetap `{640,1280}`. AVIF mendapat tambahan `400` dan `960` — 400 untuk
+   kartu katalog, 960 untuk hero dan foto utama PDP di ponsel/DPR 2x. Foto
+   galeri (`gallery:`) cukup tanpa `DENSE` supaya `assets/img` tetap di bawah
+   batas 10 MB. Tier 1600 dibuang: biayanya 4,1 MB aset hanya untuk lebar yang
+   cuma diminta tata letak dua kolom terlebar pada DPR 2x. Master yang lebih
+   sempit dari 1280 (sumber Drive 1088 px) tidak di-upscale; berkas 1280-nya
+   tetap selebar aslinya.
 4. Commit hanya turunan web. Master tetap di Drive / `~/Downloads`.
 5. Setel `photo:` di front matter produk ke turunan 1280, mis.
    `/assets/img/produk/nama-1280.webp`; `_includes/image.html` menurunkan
-   `srcset` 640/1280 dari nama itu. Foto kedua memakai `gallery:`:
+   `srcset` AVIF `400/640/960/1280` (untuk `dense=true`) atau `640/1280`, plus
+   WebP `640/1280`. Foto kedua memakai `gallery:`:
 
    ```yaml
    photo: /assets/img/produk/nama-1-1280.webp

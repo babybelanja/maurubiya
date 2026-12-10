@@ -5,13 +5,17 @@
 #   master     path to a master, e.g. ~/Downloads/rubiya/upscaled/foo-2400w.webp
 #   base-name  output base, e.g. mukena-navy-1 -> assets/img/produk/mukena-navy-1-640.webp
 #
+# Set DENSE=1 for the eight primary/hero photos (the product `photo:` files and
+# the home carousel). It adds AVIF 400 and 960: 400 serves the catalogue cards,
+# 960 is what phones and 2x desktops actually pick. Gallery photos skip the two
+# extra steps so assets/img stays under the 10 MB budget in AGENTS.md.
+#
 # Masters stay outside the repo; only derivatives are committed.
 #
-# Two tiers, 640 and 1280. The 1600 tier was dropped: it cost 4.1 MB of
+# WebP keeps two tiers (640, 1280). The 1600 tier was dropped: it cost 4.1 MB of
 # assets/img for a width only the widest two-column layout ever asks for at 2x
-# DPR, which pushed the directory past the 10 MB budget in AGENTS.md. Masters
-# narrower than 1280 (the 1088px Drive sources) are not upscaled, so their
-# 1280 file keeps native width.
+# DPR. Masters narrower than 1280 (the 1088px Drive sources) are not upscaled,
+# so their 1280 file keeps the native width.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -32,4 +36,15 @@ for ladder in 640:82:58 1280:80:52; do
     "$outdir/${base}-${width}.avif"
 done
 
-printf 'Wrote %s/%s-{640,1280}.{webp,avif}\n' "$outdir" "$base"
+if [ "${DENSE:-0}" = "1" ]; then
+  # AVIF only: it carries the 400 and 960 steps for the primary/hero photos.
+  for ladder in 400:56 960:52; do
+    width="${ladder%%:*}"
+    aq="${ladder##*:}"
+    magick "$master" -auto-orient -resize "${width}x>" -quality "$aq" \
+      "$outdir/${base}-${width}.avif"
+  done
+  printf 'Wrote %s/%s-{400,640,960,1280} avif, {640,1280} webp\n' "$outdir" "$base"
+else
+  printf 'Wrote %s/%s-{640,1280}.{webp,avif}\n' "$outdir" "$base"
+fi

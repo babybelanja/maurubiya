@@ -95,4 +95,5 @@ bergaris; panel sekarang setinggi isinya.
 Di bawah 60rem judul, panel, dan akordeon berjarak 32 px dari tepi layar.
 Galeri foto sengaja dibiarkan menyentuh tepi layar di ponsel: tidak ada margin
 samping, sehingga fotonya tampil penuh selebar viewport. `sizes` dan preload
-LCP memakai `100vw` pada breakpoint ini agar ponsel tetap memilih foto 640w.
+LCP memakai `100vw` pada breakpoint ini agar ponsel memilih turunan AVIF 960w,
+bukan 1280w.

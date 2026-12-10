@@ -29,11 +29,11 @@ hero_slides:
       {%- for slide in page.hero_slides %}
       <div class="hero__slide{% if forloop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} dari {{ page.hero_slides | size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
         {%- if forloop.first %}
-        {% include image.html src=slide.src alt=slide.alt width=1000 height=1250 sizes="(min-width: 56rem) 48vw, 100vw" eager=true %}
+        {% include image.html src=slide.src alt=slide.alt width=1000 height=1250 sizes="(min-width: 56rem) 48vw, 100vw" eager=true dense=true %}
         {%- else %}
         {%- comment %} Slides after the first load only when the carousel needs
-           them; keeping them in a template stops nine images racing the LCP. {% endcomment %}
-        <template>{% include image.html src=slide.src alt=slide.alt width=1000 height=1250 sizes="(min-width: 56rem) 48vw, 100vw" %}</template>
+           them; keeping them in a template stops seven images racing the LCP. {% endcomment %}
+        <template>{% include image.html src=slide.src alt=slide.alt width=1000 height=1250 sizes="(min-width: 56rem) 48vw, 100vw" dense=true %}</template>
         {%- endif %}
       </div>
       {%- endfor %}
