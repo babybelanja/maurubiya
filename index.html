@@ -4,32 +4,28 @@ description: "Mukena travel Rubiya seri Zeya: khimar dan rok panjang dalam enam 
 hero_image: /assets/img/produk/mukena-navy-1-1280.webp
 hero_slides:
   - src: /assets/img/produk/mukena-navy-1-1280.webp
-    alt: "Mukena Zeya warna navy"
-  - src: /assets/img/produk/mukena-teracota-3-1280.webp
-    alt: "Mukena Zeya warna teracota dikenakan model sambil memegang tas serut kainnya"
-  - src: /assets/img/produk/mukena-biru-1-1280.webp
-    alt: "Mukena Zeya warna biru"
-  - src: /assets/img/produk/mukena-marun-3-1280.webp
-    alt: "Mukena Zeya warna marun dikenakan model sambil memegang tas serut kainnya"
-  - src: /assets/img/produk/mukena-coklat-tua-1-1280.webp
-    alt: "Mukena Zeya warna coklat tua"
-  - src: /assets/img/produk/mukena-hitam-3-1280.webp
-    alt: "Mukena Zeya warna hitam dikenakan model sambil memegang tas serut kainnya"
+    alt: "Mukena Zeya warna navy dikenakan model di ruangan bercahaya lembut"
   - src: /assets/img/produk/mukena-teracota-1-1280.webp
-    alt: "Mukena Zeya warna teracota"
+    alt: "Mukena Zeya warna teracota dikenakan model di ruangan dengan cahaya sore"
+  - src: /assets/img/produk/mukena-biru-1-1280.webp
+    alt: "Mukena Zeya warna biru dikenakan model di dekat jendela"
   - src: /assets/img/produk/mukena-marun-1-1280.webp
-    alt: "Mukena Zeya warna marun"
+    alt: "Mukena Zeya warna marun dikenakan model sambil memegang tas serutnya"
+  - src: /assets/img/produk/mukena-coklat-tua-1-1280.webp
+    alt: "Mukena Zeya warna coklat tua dikenakan model sambil memegang tas serutnya"
   - src: /assets/img/produk/mukena-hitam-1-1280.webp
-    alt: "Mukena Zeya warna hitam"
-  - src: /assets/img/produk/mukena-coklat-tua-3-1280.webp
-    alt: "Mukena Zeya warna coklat tua dikenakan model sambil memegang tas serut kainnya"
+    alt: "Mukena Zeya warna hitam dikenakan model di ruangan bercahaya terang"
+  - src: /assets/img/produk/ameena-set-1-1280.webp
+    alt: "Model memakai midi dress Ameena warna putih dan rok plaid coklat sambil membawa tas jinjing krem"
+  - src: /assets/img/produk/azura-set-1-1280.webp
+    alt: "Model memakai blouse Azura warna brick dengan rok plaid oranye-biru sambil memegang tas krem"
 ---
 
 <section class="hero">
   <div class="hero__band">
     <div class="hero__backdrop" data-hero-backdrop aria-hidden="true"></div>
     <div class="hero__veil" aria-hidden="true"></div>
-    <div class="hero__slides" data-hero-carousel aria-roledescription="carousel" aria-label="Foto mukena Zeya">
+    <div class="hero__slides" data-hero-carousel aria-roledescription="carousel" aria-label="Foto produk Rubiya">
       {%- for slide in page.hero_slides %}
       <div class="hero__slide{% if forloop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} dari {{ page.hero_slides | size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
         {%- if forloop.first %}

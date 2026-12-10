@@ -41,13 +41,13 @@ AGENTS.md                 # aturan SEO + Lighthouse
 
 ## Komponen beranda
 
-Hero adalah crossfade carousel berisi **sepuluh foto**: enam pose warna mukena
-dan empat foto model memegang tas serut kain (teracota, marun, hitam, coklat
-tua). Urutannya diselang-seling supaya dua foto berwarna sama tidak tampil
-berurutan. Foto ditampilkan **utuh** (`object-fit: contain`) di kolom kanan
-selebar 48% dengan tinggi band `clamp(28rem, 85svh, 54rem)`. Teks duduk di
-kolom kiri pada latar krem, jadi tidak perlu scrim dan tidak ada teks di atas
-foto.
+Hero adalah crossfade carousel berisi **delapan foto**: satu pose untuk tiap
+warna mukena Zeya (navy, teracota, biru, marun, coklat tua, hitam) dan satu foto
+utama dari Ameena Set serta Azura Set. Warna mukena diselang-seling hangat dan
+dingin, lalu kedua setelan menutup putaran. Foto ditampilkan **utuh**
+(`object-fit: contain`) di kolom kanan selebar 48% dengan tinggi band
+`clamp(28rem, 85svh, 54rem)`. Teks duduk di kolom kiri pada latar krem, jadi
+tidak perlu scrim dan tidak ada teks di atas foto.
 
 Latar band mengikuti foto yang sedang tampil: elemen `[data-hero-backdrop]`
 memakai gambar aktif sebagai backdrop blur (`filter: blur(22px)`), lalu ditutup
@@ -66,9 +66,9 @@ disembunyikan. Perpindahan slide menunggu gambarnya selesai di-decode, jadi
 band tidak pernah berkedip kosong. Auto-advance dimatikan saat
 `prefers-reduced-motion: reduce`.
 
-Sepuluh titik tidak muat sebaris di ponsel pada ukuran tap target 44 px, jadi
-`.hero__dots` membungkus menjadi dua baris berisi lima titik (lebar maksimum
-15rem) dan kembali sebaris mulai 40rem.
+Delapan titik tidak muat sebaris di ponsel pada ukuran tap target 44 px, jadi
+`.hero__dots` membungkus menjadi dua baris berisi empat titik (lebar maksimum
+12rem) dan kembali sebaris mulai 40rem.
 
 ## Halaman produk
 

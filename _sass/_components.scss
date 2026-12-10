@@ -271,9 +271,9 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.25rem;
-  // Ten dots do not fit a phone row at the 44px tap-target size; wrap them
-  // into two even rows of five instead of shrinking the targets.
-  max-width: min(100%, 15rem);
+  // Eight dots do not fit one phone row at the 44px tap-target size; wrap them
+  // into two even rows of four instead of shrinking the targets.
+  max-width: min(100%, 12rem);
 
   @media (min-width: 40rem) {
     max-width: none;
